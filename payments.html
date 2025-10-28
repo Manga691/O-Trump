@@ -1,0 +1,64 @@
+<!-- payments.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payments Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+  <noscript>
+    <style>
+      .js-only { display: none; }
+      body::before { content: "JavaScript is required for full functionality."; display: block; padding: 1rem; background: #440044; color: white; text-align: center; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Payments Dashboard</h1>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Orders</a></li>
+          <li><<span class="active">Payments</span></li>
+          <li><a href="analytics.html">Analytics</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="main js-only">
+      <section class="summary-tiles">
+        <div class="tile">
+          <h3>Total Revenue</h3>
+          <p id="total-revenue">$0.00</p>
+        </div>
+        <div class="tile">
+          <h3>Unpaid Total</h3>
+          <p id="unpaid-total">$0.00</p>
+        </div>
+        <div class="tile">
+          <h3>Payments Count</h3>
+          <p id="payments-count">0</p>
+        </div>
+      </section>
+
+      <section class="actions">
+        <button id="export-csv">Export to CSV</button>
+      </section>
+
+      <section class="payments-list" id="payments-list">
+        <!-- Payment rows injected here -->
+      </section>
+    </main>
+
+    <noscript>
+      <p class="noscript-fallback">This site requires JavaScript to display dynamic content. Please enable JavaScript.</p>
+    </noscript>
+  </div>
+
+  <script type="module" src="js/app-payments.js"></script>
+</body>
+</html>

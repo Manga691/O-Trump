@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Orders Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+  <noscript>
+    <style>.js-only { display: none; }</style>
+  </noscript>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Orders Dashboard</h1>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" class="active">Orders</a></li>
+          <li><a href="payments.html">Payments</a></li>
+          <li><a href="history.html">History</a></li>
+          <li><a href="analytics.html">Analytics</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="main js-only">
+      <section class="filters">
+        <h2>Filters</h2>
+        <div class="filter-grid">
+          <input type="text" id="search-input" placeholder="Search by Order ID or Customer" aria-label="Search orders" />
+          <select id="status-filter" aria-label="Filter by status">
+            <option value="">All Statuses</option>
+            <option value="pending">Pending</option>
+            <option value="processing">Processing</option>
+            <option value="shipped">Shipped</option>
+            <option value="delivered">Delivered</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+          <input type="date" id="date-from" aria-label="Date from" />
+          <input type="date" id="date-to" aria-label="Date to" />
+          <button id="apply-filters">Apply</button>
+          <button id="clear-filters">Clear</button>
+        </div>
+      </section>
+
+      <section class="orders-list" id="orders-list" aria-live="polite">
+        <!-- Order cards injected here -->
+      </section>
+
+      <nav class="pagination" id="pagination" aria-label="Pagination"></nav>
+    </main>
+
+    <!-- Modal -->
+    <dialog id="order-modal" class="modal">
+      <div class="modal-content">
+        <button class="close-btn" aria-label="Close modal">×</button>
+        <div id="modal-body"></div>
+      </div>
+    </dialog>
+
+    <noscript>
+      <p class="noscript-fallback">This site requires JavaScript to display dynamic content. Please enable JavaScript.</p>
+    </noscript>
+  </div>
+
+  <script type="module" src="js/app-orders.js"></script>
+</body>
+</html>

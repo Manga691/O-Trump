@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order History</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+  <noscript>
+    <style>.js-only { display: none; }</style>
+  </noscript>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Order History</h1>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Orders</a></li>
+          <li><a href="payments.html">Payments</a></li>
+          <li><a href="history.html" class="active">History</a></li>
+          <li><a href="analytics.html">Analytics</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="main js-only">
+      <section class="orders-list" id="history-list" aria-live="polite">
+        <!-- Completed orders injected here -->
+      </section>
+    </main>
+
+    <noscript>
+      <p class="noscript-fallback">This site requires JavaScript.</p>
+    </noscript>
+  </div>
+
+  <script type="module" src="js/app-history.js"></script>
+</body>
+</html>

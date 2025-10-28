@@ -1,0 +1,74 @@
+<!-- analytics.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Analytics Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <noscript>
+    <style>
+      .js-only { display: none; }
+      body::before { content: "JavaScript is required for full functionality."; display: block; padding: 1rem; background: #440044; color: white; text-align: center; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Analytics Dashboard</h1>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Orders</a></li>
+          <li><a href="payments.html">Payments</a></li>
+          <li><span class="active">Analytics</span></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="main js-only">
+      <section class="chart-controls">
+        <div>
+          <label>
+            <input type="radio" name="period" value="weekly" checked /> Weekly
+          </label>
+          <label>
+            <input type="radio" name="period" value="monthly" /> Monthly
+          </label>
+        </div>
+        <div>
+          <input type="date" id="chart-date-from" />
+          <input type="date" id="chart-date-to" />
+          <button id="apply-chart-range">Apply Range</button>
+        </div>
+        <button id="export-charts">Export Charts as PNG</button>
+      </section>
+
+      <section class="charts-grid">
+        <div class="chart-container">
+          <canvas id="revenueChart"></canvas>
+        </div>
+        <div class="chart-container">
+          <canvas id="ordersChart"></canvas>
+        </div>
+        <div class="chart-container">
+          <canvas id="topProductsChart"></canvas>
+        </div>
+        <div class="chart-container">
+          <canvas id="categoryChart"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <noscript>
+      <p class="noscript-fallback">This site requires JavaScript to display dynamic content. Please enable JavaScript.</p>
+    </noscript>
+  </div>
+
+  <script type="module" src="js/app-analytics.js"></script>
+</body>
+</html>
