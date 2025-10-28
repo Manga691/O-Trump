@@ -1,5 +1,5 @@
 // js/app-orders.js
-const PIPEDREAM_ORDERS_ENDPOINT = "https://e.g.pdi.pipedream.net/xxxxxx"; // REPLACE
+const PIPEDREAM_ORDERS_ENDPOINT = "https://eobx2ktap828iyq.m.pipedream.net/"; // REPLACE
 
 const MOCK_ORDERS = [
   {
@@ -228,4 +228,5 @@ async function init() {
   applyFiltersToData();
   saveOrders(); // Ensure data is in localStorage
 }
+
 init();
